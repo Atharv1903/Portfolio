@@ -51,11 +51,18 @@ export const featured = [
 ];
 
 export const more = [
-  { title: "EduTrack", text: "School management platform", image: "movie-magnet", live: "https://edutrack-awi.vercel.app/", code: "https://github.com/Atharv1903/EduTrack" },
-  { title: "CareConnect", text: "Appointment booking web app", image: "portfolio-website", live: "https://careconnect-client.vercel.app/", code: "https://github.com/Atharv1903/CareConnect" },
-  { title: "Estate Genius", text: "Predictive real estate insights", image: "weather-app", code: "https://github.com/Atharv1903/Estate-Genius" },
-  { title: "Hotel Adiraj", text: "Hotel management system", image: "landing-page", code: "https://github.com/Atharv1903/Hotel-Adiraj" },
-  { title: "Puppy Culture", text: "Pet store e-commerce site", image: "snake-game", live: "https://shoppuppyculture.com/", code: "https://github.com/Atharv1903/Puppy_Culture" },
+  { art: "school", title: "EduTrack", text: "School management for students, teachers and administrators: classes, attendance and marks in one place.", stack: "React, Redux, Node.js, Express, MongoDB", live: "https://edutrack-awi.vercel.app/", code: "https://github.com/Atharv1903/EduTrack" },
+  { art: "care", title: "CareConnect", text: "Patients book appointments, and administrators approve them from their own dashboard.", stack: "React, Node.js, Express, MongoDB", live: "https://careconnect-client.vercel.app/", code: "https://github.com/Atharv1903/CareConnect" },
+  { art: "estate", title: "Estate Genius", text: "Machine learning on the Boston housing dataset to predict prices and compare models.", stack: "Python, Jupyter", code: "https://github.com/Atharv1903/Estate-Genius" },
+  { art: "hotel", title: "Hotel Adiraj", text: "A website for a hotel management concept.", stack: "HTML, CSS, JavaScript", code: "https://github.com/Atharv1903/Hotel-Adiraj" },
+  { art: "puppy", title: "Puppy Culture", text: "An e-commerce storefront for a puppy training brand.", stack: "React, Bootstrap, Sass, Firebase", live: "https://shoppuppyculture.com/", code: "https://github.com/Atharv1903/Puppy_Culture" },
+];
+
+export const facts = [
+  ["1.5+", "years building AI and data systems"],
+  ["70–80%", "less manual work preparing risk matrices, at best"],
+  ["2", "professional certifications, from Microsoft and Databricks"],
+  ["8.09", "CGPA, B.E. Information Technology, PICT Pune, 2021–2025"],
 ];
 
 export const jobs = [

@@ -5,9 +5,11 @@ import Nav from "../components/Nav";
 import Motion from "../components/Motion";
 import LiveName from "../components/LiveName";
 import Fiber from "../components/Fiber";
+import Gallery from "../components/Gallery";
+import SkillSphere from "../components/SkillSphere";
 import ContactForm from "../components/ContactForm";
 import { Matrix, Impact } from "../components/Visuals";
-import { certs, email, featured, jobs, more, resume, skills, socials, wins } from "../data/site";
+import { certs, email, facts, featured, jobs, resume, socials, wins } from "../data/site";
 
 const visuals = { fiber: Fiber, matrix: Matrix, impact: Impact };
 const Out = (props) => <a target="_blank" rel="noreferrer" {...props} />;
@@ -57,19 +59,8 @@ export default function Home() {
             );
           })}
           </div>
-          <div className="more">
-            {more.map((p) => (
-              <article key={p.title}>
-                <div className="shot tilt"><Image src={`/images/${p.image}.png`} alt="" fill sizes="(max-width: 700px) 92vw, 45vw" /></div>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                <p className="links">
-                  {p.live && <Out href={p.live} aria-label={`${p.title} live site`}>Live site</Out>}
-                  <Out href={p.code} aria-label={`${p.title} source code`}>Source code</Out>
-                </p>
-              </article>
-            ))}
-          </div>
+          <h3 className="sub">More projects</h3>
+          <Gallery />
         </section>
 
         <section id="experience" className="journey">
@@ -106,18 +97,22 @@ export default function Home() {
           <p>Backend APIs <i /> Real-time systems <i /> Web apps <i /> Backend APIs</p>
         </div>
 
-        <section id="skills" className="wrap">
-          <h2>Skills</h2>
-          <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.map((s) => <span key={s}>{s}</span>)}</dd></div>)}</dl>
+        <section id="skills" className="orbit">
+          <div className="wrap">
+            <h2>Skills</h2>
+            <SkillSphere />
+          </div>
         </section>
 
-        <section id="about" className="wrap about">
-          <div className="portrait"><i /><i /><i /><Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 800px) 70vw, 420px" /></div>
-          <div>
-            <h2>About</h2>
-            <p>I’m an AI & Data Engineer at Dataeaze Systems in Pune, with more than a year and a half of experience taking AI from idea to production. My work runs from LLM apps and semantic search to data pipelines, backend services and React frontends.</p>
-            <p>I like systems that are clean, reliable and explainable: ones people can trust and other engineers can maintain. I’m always trying new tools, and I enjoy the step from a rough prototype to something people use every day.</p>
-            <p>I studied Information Technology at Pune Institute of Computer Technology (2021–2025), graduating with a CGPA of 8.09.</p>
+        <section id="about" className="about">
+          <div className="wrap">
+            <div className="portrait"><i /><i /><i /><Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 860px) 75vw, 480px" /></div>
+            <div className="text">
+              <h2>About</h2>
+              <p className="big"><span>I’m an AI & Data Engineer at Dataeaze Systems in Pune. I take AI from idea to production, from LLM apps and semantic search to data pipelines, backend services and React frontends.</span></p>
+              <p>I like systems that are clean, reliable and explainable: ones people can trust and other engineers can maintain. I’m always trying new tools, and I enjoy the step from a rough prototype to something people use every day.</p>
+            </div>
+            <ul className="facts">{facts.map(([n, t]) => <li key={n} className="glow"><strong>{n}</strong><span>{t}</span></li>)}</ul>
           </div>
         </section>
 

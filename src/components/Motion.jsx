@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-const RISE = ".feature > div > *, .more article, .job, .proof > *, dl > div, .about p, .about .portrait, .sub, .ask, .reach > *";
+const RISE = ".feature > div > *, .panel, .job, .proof > *, .kind, .text > p, .portrait, .facts > *, .sub, .ask, .reach > *";
 
 // Entrances and card tilt. Content is only hidden once this has run, and only
 // if it is still below the screen, so the page reads fine without JavaScript.
