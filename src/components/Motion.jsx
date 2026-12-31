@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-const RISE = ".feature > div > *, .more article, .job, .proof > *, dl > div, .about p, .about .portrait, .hot .wrap > div > p, form > *";
+const RISE = ".feature > div > *, .more article, .job, .proof > *, dl > div, .about p, .about .portrait, .sub, .ask, .reach > *";
 
 // Entrances and card tilt. Content is only hidden once this has run, and only
 // if it is still below the screen, so the page reads fine without JavaScript.
@@ -31,7 +31,7 @@ export default function Motion() {
     let card = null;
     const flat = () => { card?.style.removeProperty("--rx"); card?.style.removeProperty("--ry"); card?.classList.remove("lit"); card = null; };
     const tilt = (e) => {
-      const over = e.target.closest?.(".tilt");
+      const over = e.target.closest?.(".tilt, .glow");
       if (over !== card) flat();
       if (!over) return;
       card = over;

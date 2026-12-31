@@ -28,7 +28,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} className="glow">
       <fieldset>
         <legend>What is it about?</legend>
         {topics.map((t, i) => (
@@ -44,7 +44,7 @@ export default function ContactForm() {
       </div>
       <label>Phone (optional)<input id="phone" name="phone" type="tel" autoComplete="tel" /></label>
       <label>Message<textarea id="message" name="message" rows={4} required /></label>
-      <button className="btn dark" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send message"}</button>
+      <button className="btn" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send message"}</button>
       <p role="status">
         {state === "sent" && "Message sent. Thank you!"}
         {state === "failed" && <>That didn’t send. Please email <a href={`mailto:${email}`}>{email}</a> instead.</>}

@@ -72,21 +72,31 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="light">
+        <section id="experience" className="journey">
           <div className="wrap">
-            <h2>Experience</h2>
-            {jobs.map((j) => (
-              <article key={j.role} className="job">
-                <p className="meta">{j.when}</p>
-                <div><h3>{j.role}</h3><p>{j.org}</p></div>
-                <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              </article>
-            ))}
+            <div className="path">
+              <div className="lead">
+                <h2>Experience</h2>
+                <p>From React storefronts to production AI.</p>
+              </div>
+              <div className="jobs">
+                <i className="track" aria-hidden="true" />
+                {jobs.map((j) => (
+                  <article key={j.role} className="job glow">
+                    <p className="when">{j.when}</p>
+                    <h3>{j.role}</h3>
+                    <p className="org">{j.org}</p>
+                    <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <h3 className="sub">Certifications and awards</h3>
             <div className="proof">
               {certs.map((c) => (
-                <Out key={c.name} href={c.href}><span>{c.by}</span><strong>{c.name}</strong><span>{c.when}. View credential</span></Out>
+                <Out key={c.name} href={c.href} className="glow"><span>{c.by}</span><strong>{c.name}</strong><span>{c.when}</span><em>View credential</em></Out>
               ))}
-              {wins.map((w) => <div key={w.name}><span>Award</span><strong>{w.name}</strong><span>{w.text}</span></div>)}
+              {wins.map((w) => <div key={w.name} className="glow"><span>Award</span><strong>{w.name}</strong><span>{w.text}</span></div>)}
             </div>
           </div>
         </section>
@@ -111,15 +121,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="hot">
+        <section id="contact" className="finale">
+          <i className="planet" aria-hidden="true" />
           <div className="wrap">
-            <div>
-              <h2>Let’s build something</h2>
-              <p><a href={`mailto:${email}`}>{email}</a></p>
-              <p>Pune, India</p>
-              <p className="links">{socials.map((s) => <Out key={s.label} href={s.href}>{s.label}</Out>)}</p>
+            <h2>Let’s build something</h2>
+            <p className="ask">Have a role, a project or a wild idea? Tell me about it.</p>
+            <div className="reach">
+              <div>
+                <p>Write to me</p>
+                <a className="mail" href={`mailto:${email}`}>{email}</a>
+                <p>Find me</p>
+                <p className="social">{socials.map((s) => <Out key={s.label} href={s.href}>{s.label}</Out>)}</p>
+                <p>Based in</p>
+                <p className="place">Pune, India</p>
+              </div>
+              <ContactForm />
             </div>
-            <ContactForm />
           </div>
         </section>
       </main>
