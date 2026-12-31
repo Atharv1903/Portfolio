@@ -9,6 +9,8 @@ export const socials = [
 
 export const nav = ["Projects", "Experience", "Skills", "About", "Contact"];
 
+export const focus = ["AI & LLM apps", "Data pipelines", "Real-time ML", "Full-stack apps"];
+
 export const featured = [
   {
     visual: "fiber",

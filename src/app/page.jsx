@@ -1,14 +1,15 @@
 import Image from "next/image";
-import FiberField from "../components/FiberField";
+import Shapes from "../components/Shapes";
+import Focus from "../components/Focus";
 import Nav from "../components/Nav";
 import Motion from "../components/Motion";
 import LiveName from "../components/LiveName";
-import Waterfall from "../components/Waterfall";
+import Fiber from "../components/Fiber";
 import ContactForm from "../components/ContactForm";
 import { Matrix, Impact } from "../components/Visuals";
 import { certs, email, featured, jobs, more, resume, skills, socials, wins } from "../data/site";
 
-const visuals = { fiber: Waterfall, matrix: Matrix, impact: Impact };
+const visuals = { fiber: Fiber, matrix: Matrix, impact: Impact };
 const Out = (props) => <a target="_blank" rel="noreferrer" {...props} />;
 
 export default function Home() {
@@ -19,11 +20,15 @@ export default function Home() {
       <Motion />
 
       <header id="top">
-        <FiberField />
+        <Shapes />
         <div className="wrap">
           <LiveName lines={["Atharv", "Kharmate"]} />
           <div className="intro">
-            <p>AI & Data Engineer. I turn dense regulatory documents and raw fiber-optic signals into answers people can act on.</p>
+            <div>
+              <p className="pitch">I build AI products end to end: the models, the data behind them, and the apps people use.</p>
+              <p className="now">AI & Data Engineer at Dataeaze Systems. Microsoft Azure AI and Databricks certified.</p>
+              <Focus />
+            </div>
             <p className="acts">
               <a className="btn" href="#projects">See projects</a>
               <Out className="btn line" href={resume}>View resume</Out>
@@ -40,7 +45,7 @@ export default function Home() {
             const Visual = visuals[p.visual];
             return (
               <article key={p.title} className="feature">
-                <figure><div className="tilt"><Visual /></div><figcaption>Illustration, not client data</figcaption></figure>
+                <figure><div className="tilt"><Visual /></div></figure>
                 <div>
                   <h3>{p.title}</h3>
                   <p className="meta">{p.when}</p>
@@ -87,8 +92,8 @@ export default function Home() {
         </section>
 
         <div className="band" aria-hidden="true">
-          <p>Document intelligence <i /> Semantic search <i /> Audit-ready AI <i /> Document intelligence</p>
-          <p>Real-time inference <i /> Fiber sensing <i /> Data pipelines <i /> Real-time inference</p>
+          <p>Generative AI <i /> Data engineering <i /> Machine learning <i /> Generative AI</p>
+          <p>Backend APIs <i /> Real-time systems <i /> Web apps <i /> Backend APIs</p>
         </div>
 
         <section id="skills" className="wrap">
@@ -100,8 +105,8 @@ export default function Home() {
           <div className="portrait"><i /><i /><i /><Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 800px) 70vw, 420px" /></div>
           <div>
             <h2>About</h2>
-            <p>I’m an AI & Data Engineer at Dataeaze Systems in Pune, with more than a year and a half of experience building document intelligence for compliance and audit teams.</p>
-            <p>I like systems that are clean, reliable and explainable: ones that show where an answer came from. Lately that also means running ML inference in real time on NVIDIA Jetson.</p>
+            <p>I’m an AI & Data Engineer at Dataeaze Systems in Pune, with more than a year and a half of experience taking AI from idea to production. My work runs from LLM apps and semantic search to data pipelines, backend services and React frontends.</p>
+            <p>I like systems that are clean, reliable and explainable: ones people can trust and other engineers can maintain. I’m always trying new tools, and I enjoy the step from a rough prototype to something people use every day.</p>
             <p>I studied Information Technology at Pune Institute of Computer Technology (2021–2025), graduating with a CGPA of 8.09.</p>
           </div>
         </section>

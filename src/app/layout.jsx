@@ -4,7 +4,7 @@ import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font" });
 const ga = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
-const description = "Atharv Kharmate builds LLM-powered document intelligence and real-time ML pipelines. AI & Data Engineer in Pune, India.";
+const description = "Atharv Kharmate is an AI & Data Engineer in Pune, India, building LLM apps, data pipelines, real-time ML and full-stack products.";
 
 export const metadata = {
   metadataBase: new URL("https://atharvkharmate.vercel.app"),
