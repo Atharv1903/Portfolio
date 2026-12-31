@@ -19,10 +19,7 @@ export default function Gallery() {
                 <div>
                   <p>{p.text}</p>
                   <p className="built">{p.stack}</p>
-                  <p className="links">
-                    {p.live && <a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title} live site`}>Live site</a>}
-                    <a href={p.code} target="_blank" rel="noreferrer" aria-label={`${p.title} source code`}>Source code</a>
-                  </p>
+                  {p.live && <p className="links"><a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title} live site`}>Live site</a></p>}
                 </div>
               </div>
             </div>

@@ -50,13 +50,20 @@ export const featured = [
   },
 ];
 
+// Add `live` only when the project is public. Panels without it show no link.
 export const more = [
-  { art: "school", title: "EduTrack", text: "School management for students, teachers and administrators: classes, attendance and marks in one place.", stack: "React, Redux, Node.js, Express, MongoDB", live: "https://edutrack-awi.vercel.app/", code: "https://github.com/Atharv1903/EduTrack" },
-  { art: "care", title: "CareConnect", text: "Patients book appointments, and administrators approve them from their own dashboard.", stack: "React, Node.js, Express, MongoDB", live: "https://careconnect-client.vercel.app/", code: "https://github.com/Atharv1903/CareConnect" },
-  { art: "estate", title: "Estate Genius", text: "Machine learning on the Boston housing dataset to predict prices and compare models.", stack: "Python, Jupyter", code: "https://github.com/Atharv1903/Estate-Genius" },
-  { art: "hotel", title: "Hotel Adiraj", text: "A website for a hotel management concept.", stack: "HTML, CSS, JavaScript", code: "https://github.com/Atharv1903/Hotel-Adiraj" },
-  { art: "puppy", title: "Puppy Culture", text: "An e-commerce storefront for a puppy training brand.", stack: "React, Bootstrap, Sass, Firebase", live: "https://shoppuppyculture.com/", code: "https://github.com/Atharv1903/Puppy_Culture" },
+  { art: "pharmacy", title: "RxDesk", text: "Pharmacy software for billing, GST, stock and expiry tracking. The counter keeps billing when the internet drops.", stack: "React, NestJS, PostgreSQL, Redis" },
+  { art: "market", title: "Nexus Swing", text: "My own screener and backtester for NSE swing trading, with an Android app and a nightly data pipeline.", stack: "Python, FastAPI, TimescaleDB, React Native" },
+  { art: "school", title: "EduTrack", text: "School management for students, teachers and administrators: classes, attendance and marks in one place.", stack: "React, Redux, Node.js, Express, MongoDB", live: "https://edutrack-awi.vercel.app/" },
+  { art: "care", title: "CareConnect", text: "Patients book appointments, and administrators approve them from their own dashboard.", stack: "React, Node.js, Express, MongoDB", live: "https://careconnect-client.vercel.app/" },
+  { art: "hotel", title: "Hotel Adiraj", text: "A website for a hotel management concept.", stack: "HTML, CSS, JavaScript" },
 ];
+
+export const studio = {
+  href: "https://trisarv-website.vercel.app",
+  title: "Need a whole team?",
+  text: "Trisarv Technologies is our software studio. We design and build AI solutions for finance, web apps for healthcare and management software for growing businesses.",
+};
 
 export const facts = [
   ["1.5+", "years building AI and data systems"],

@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import Motion from "../components/Motion";
 import LiveName from "../components/LiveName";
 import Fiber from "../components/Fiber";
+import Studio from "../components/Studio";
 import Gallery from "../components/Gallery";
 import SkillSphere from "../components/SkillSphere";
 import ContactForm from "../components/ContactForm";
@@ -61,6 +62,7 @@ export default function Home() {
           </div>
           <h3 className="sub">More projects</h3>
           <Gallery />
+          <Studio />
         </section>
 
         <section id="experience" className="journey">
