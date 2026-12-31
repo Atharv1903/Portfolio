@@ -89,7 +89,9 @@ function setup(canvas) {
   const u = Object.fromEntries(["t", "aspect", "px", "touch"].map((k) => [k, gl.getUniformLocation(prog, k)]));
   const touches = Array.from({ length: TOUCHES }, () => ({ x: 0, d: 0, at: -99, k: 0 }));
   const packed = new Float32Array(TOUCHES * 4);
-  let time = 0, next = 0, lx = 0, ly = 0;
+  // One strike as the page opens. The shared clock starts at 6.
+  touches[0] = { x: 0.4, d: 2.2, at: 6, k: 2 };
+  let time = 0, next = 1, lx = 0, ly = 0;
 
   const strike = (e, power) => {
     const box = canvas.getBoundingClientRect();

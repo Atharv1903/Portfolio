@@ -1,10 +1,12 @@
 import Image from "next/image";
 import FiberField from "../components/FiberField";
+import Nav from "../components/Nav";
+import Motion from "../components/Motion";
 import LiveName from "../components/LiveName";
 import Waterfall from "../components/Waterfall";
 import ContactForm from "../components/ContactForm";
 import { Matrix, Impact } from "../components/Visuals";
-import { certs, email, featured, jobs, more, nav, resume, skills, socials, wins } from "../data/site";
+import { certs, email, featured, jobs, more, resume, skills, socials, wins } from "../data/site";
 
 const visuals = { fiber: Waterfall, matrix: Matrix, impact: Impact };
 const Out = (props) => <a target="_blank" rel="noreferrer" {...props} />;
@@ -13,11 +15,8 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#projects">Skip to content</a>
-      <nav aria-label="Main">
-        <a href="#top" className="brand">Atharv Kharmate</a>
-        <div>{nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}</div>
-        <Out href={resume} className="cv">Resume</Out>
-      </nav>
+      <Nav />
+      <Motion />
 
       <header id="top">
         <FiberField />
@@ -36,11 +35,12 @@ export default function Home() {
       <main>
         <section id="projects" className="wrap">
           <h2>Projects</h2>
+          <div className="stack">
           {featured.map((p) => {
             const Visual = visuals[p.visual];
             return (
               <article key={p.title} className="feature">
-                <figure><Visual /><figcaption>Illustration, not client data</figcaption></figure>
+                <figure><div className="tilt"><Visual /></div><figcaption>Illustration, not client data</figcaption></figure>
                 <div>
                   <h3>{p.title}</h3>
                   <p className="meta">{p.when}</p>
@@ -51,10 +51,11 @@ export default function Home() {
               </article>
             );
           })}
+          </div>
           <div className="more">
             {more.map((p) => (
               <article key={p.title}>
-                <div className="shot"><Image src={`/images/${p.image}.png`} alt="" fill sizes="(max-width: 700px) 92vw, 45vw" /></div>
+                <div className="shot tilt"><Image src={`/images/${p.image}.png`} alt="" fill sizes="(max-width: 700px) 92vw, 45vw" /></div>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
                 <p className="links">
@@ -85,13 +86,18 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="band" aria-hidden="true">
+          <p>Document intelligence <i /> Semantic search <i /> Audit-ready AI <i /> Document intelligence</p>
+          <p>Real-time inference <i /> Fiber sensing <i /> Data pipelines <i /> Real-time inference</p>
+        </div>
+
         <section id="skills" className="wrap">
           <h2>Skills</h2>
           <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.map((s) => <span key={s}>{s}</span>)}</dd></div>)}</dl>
         </section>
 
         <section id="about" className="wrap about">
-          <Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 800px) 70vw, 420px" />
+          <div className="portrait"><i /><i /><i /><Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 800px) 70vw, 420px" /></div>
           <div>
             <h2>About</h2>
             <p>I’m an AI & Data Engineer at Dataeaze Systems in Pune, with more than a year and a half of experience building document intelligence for compliance and audit teams.</p>

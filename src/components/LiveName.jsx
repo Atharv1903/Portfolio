@@ -44,8 +44,8 @@ export default function LiveName({ lines }) {
   }, []);
   return (
     <h1 ref={ref} aria-label={lines.join(" ")}>
-      {lines.map((line) => (
-        <span key={line} aria-hidden="true">{[...line].map((c, i) => <i key={i}>{c}</i>)}</span>
+      {lines.map((line, row) => (
+        <span key={line} aria-hidden="true">{[...line].map((c, i) => <i key={i} style={{ "--i": i + row * 3 }}>{c}</i>)}</span>
       ))}
     </h1>
   );
