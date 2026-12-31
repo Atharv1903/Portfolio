@@ -1,28 +1,34 @@
-import Favicon from "/public/images/favicon.png";
-import ClientRootLayout from "../components/ClientRootLayout";
+import Script from "next/script";
+import { Archivo } from "next/font/google";
+import "./globals.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font" });
+const ga = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
+const description = "Atharv Kharmate builds LLM-powered document intelligence and real-time ML pipelines. AI & Data Engineer in Pune, India.";
 
 export const metadata = {
-  title: "Atharv Kharmate | Software Engineer",
-  description:
-  "Welcome to Atharv's Software Engineering Portfolio. Explore a diverse range of projects and see how I can bring your ideas to life. Let's connect and discuss your next venture!",
-  keywords: [
-    "portfolio",
-    "app",
-    "next.js 13",
-    "sass",
-    "scss",
-    "react",
-    "chakra",
-    "hashnode",
-    "best portfolio",
-    "best portfolio website"
-  ],
-    icons: [{
-    rel: 'icon',
-    url: Favicon.src,
-  }]
+  metadataBase: new URL("https://atharvkharmate.vercel.app"),
+  title: "Atharv Kharmate | AI & Data Engineer",
+  description,
+  themeColor: "#06141b",
+  icons: { icon: "/images/favicon.png" },
+  openGraph: { title: "Atharv Kharmate | AI & Data Engineer", description, url: "/", type: "website" },
 };
 
 export default function RootLayout({ children }) {
-  return <ClientRootLayout>{children}</ClientRootLayout>
+  return (
+    <html lang="en" className={archivo.variable}>
+      <body>
+        {children}
+        {ga && (
+          <>
+            <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
+            <Script id="ga" strategy="lazyOnload">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga}');`}
+            </Script>
+          </>
+        )}
+      </body>
+    </html>
+  );
 }

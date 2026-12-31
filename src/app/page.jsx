@@ -1,162 +1,117 @@
-"use client";
-import { useState, useEffect, useRef, useCallback } from "react";
-import { Heading, Flex, Center, Image, Button, Box } from "@chakra-ui/react";
-import Typed from "typed.js";
-import SocialIcons from "../components/SocialIcons";
-import Particles from "react-tsparticles";
-import { loadFull } from "tsparticles";
-import particleConfig from "../particlesjs.json";
-import { RevealWrapper } from "next-reveal";
+import Image from "next/image";
+import FiberField from "../components/FiberField";
+import LiveName from "../components/LiveName";
+import Waterfall from "../components/Waterfall";
+import ContactForm from "../components/ContactForm";
+import { Matrix, Impact } from "../components/Visuals";
+import { certs, email, featured, jobs, more, nav, resume, skills, socials, wins } from "../data/site";
+
+const visuals = { fiber: Waterfall, matrix: Matrix, impact: Impact };
+const Out = (props) => <a target="_blank" rel="noreferrer" {...props} />;
 
 export default function Home() {
-  const [showResume, setShowResume] = useState(false); // State to toggle resume visibility
-  const typedTextRef = useRef(null);
-  const particlesInit = useCallback(async (engine) => {
-    await loadFull(engine);
-  }, []);
-
-  useEffect(() => {
-    const options = {
-      strings: ["Software Engineer","GenAI Developer", "Tech Enthusiast", "AI/ML Enthusiast"],
-      typeSpeed: 50,
-      backSpeed: 35,
-      loop: true,
-    };
-
-    const typed = new Typed(typedTextRef.current, options);
-    return () => {
-      typed.destroy();
-    };
-  }, []);
-
-  const handleCloseResume = () => setShowResume(false);
-
   return (
     <>
-      <Center>
-        <Particles
-          id="tsparticles"
-          init={particlesInit}
-          options={particleConfig}
-          position="absolute"
-          zIndex={0}
-        />
-        <Flex
-          flexDirection="column"
-          alignItems="center"
-          justifyContent="center"
-          height="100%"
-          width="100%"
-          position="absolute"
-          top="45vh"
-          zIndex={1}
-        >
-          <RevealWrapper className="load-hidden" delay={300}>
-            <Image
-              objectFit="shrink"
-              src="/images/ar-profile-transformed.png"
-              alt="profile-image"
-              width={["13rem", "13rem", "15rem"]}
-              height={["13rem", "13rem", "15rem"]}
-              marginTop={["5rem", "5rem", null]}
-              marginBottom={["1rem", "1rem", null]}
-              backgroundColor="blueTheme.navBg"
-              borderRadius="30rem"
-            />
-          </RevealWrapper>
-          <RevealWrapper className="load-hidden" delay={400}>
-            <Heading
-              size="lg"
-              color="blueTheme.navLinkActive"
-              fontFamily="Righteous"
-            >
-              Hi, my name is
-            </Heading>
-          </RevealWrapper>
-          <RevealWrapper className="load-hidden" delay={500}>
-            <Flex
-              alignItems="center"
-              my="1rem"
-              flexDirection={["column", "column", "row"]}
-            >
-              <Heading fontFamily="Black Ops One" fontSize={["2.5rem", "3.7rem"]}>
-                Atharv Uddhav
-              </Heading>
+      <a className="skip" href="#projects">Skip to content</a>
+      <nav aria-label="Main">
+        <a href="#top" className="brand">Atharv Kharmate</a>
+        <div>{nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>)}</div>
+        <Out href={resume} className="cv">Resume</Out>
+      </nav>
 
-              <Heading
-                fontFamily="Black Ops One"
-                fontSize={["2.5rem", "3.7rem"]}
-                ml={[null, "1rem"]}
-              >
-                Kharmate
-              </Heading>
-            </Flex>
-          </RevealWrapper>
-          <RevealWrapper className="load-hidden" delay={600}>
-            <Heading my={3} size="lg" fontFamily="Righteous">
-              I&apos;m <span className="typed-text" ref={typedTextRef}></span>
-            </Heading>
-          </RevealWrapper>
-          <RevealWrapper className="load-hidden" delay={700}>
-            <SocialIcons />
-          </RevealWrapper>
-          <RevealWrapper className="load-hidden" delay={800}>
-            <Button
-              className="button1"
-              mt={5}
-              colorScheme="blue"
-              size="lg"
-              onClick={() => setShowResume(true)} // Show resume on button click
-            >
-              View My Resume
-            </Button>
-          </RevealWrapper>
-        </Flex>
-      </Center>
+      <header id="top">
+        <FiberField />
+        <div className="wrap">
+          <LiveName lines={["Atharv", "Kharmate"]} />
+          <div className="intro">
+            <p>AI & Data Engineer. I turn dense regulatory documents and raw fiber-optic signals into answers people can act on.</p>
+            <p className="acts">
+              <a className="btn" href="#projects">See projects</a>
+              <Out className="btn line" href={resume}>View resume</Out>
+            </p>
+          </div>
+        </div>
+      </header>
 
-      {showResume && (
-        <Box
-          position="fixed"
-          top="0"
-          left="0"
-          width="100vw"
-          height="100vh"
-          bg="rgba(0, 0, 0, 0.8)"
-          zIndex="9999"
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-        >
-          <Box
-            bg="white"
-            width={["90%", "80%", "70%"]}
-            height={["80%", "85%", "90%"]}
-            borderRadius="10px"
-            boxShadow="0px 4px 15px rgba(0, 0, 0, 0.3)"
-            position="relative"
-            overflow="hidden"
-          >
-            <Button
-              position="absolute"
-              top="10px"
-              right="10px"
-              colorScheme="red"
-              onClick={handleCloseResume}
-            >
-              Close
-            </Button>
-            <iframe
-              src="/files/Atharv_Kharmate_Resume.pdf"
-              type="application/pdf"
-              width="100%"
-              height="100%"
-              title="Resume"
-              style={{ border: "none", borderRadius: "10px" }}
-            />
-          </Box>
-        </Box>
-      )}
+      <main>
+        <section id="projects" className="wrap">
+          <h2>Projects</h2>
+          {featured.map((p) => {
+            const Visual = visuals[p.visual];
+            return (
+              <article key={p.title} className="feature">
+                <figure><Visual /><figcaption>Illustration, not client data</figcaption></figure>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p className="meta">{p.when}</p>
+                  <p>{p.text}</p>
+                  <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <p className="meta">{p.stack}</p>
+                </div>
+              </article>
+            );
+          })}
+          <div className="more">
+            {more.map((p) => (
+              <article key={p.title}>
+                <div className="shot"><Image src={`/images/${p.image}.png`} alt="" fill sizes="(max-width: 700px) 92vw, 45vw" /></div>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <p className="links">
+                  {p.live && <Out href={p.live} aria-label={`${p.title} live site`}>Live site</Out>}
+                  <Out href={p.code} aria-label={`${p.title} source code`}>Source code</Out>
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="light">
+          <div className="wrap">
+            <h2>Experience</h2>
+            {jobs.map((j) => (
+              <article key={j.role} className="job">
+                <p className="meta">{j.when}</p>
+                <div><h3>{j.role}</h3><p>{j.org}</p></div>
+                <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              </article>
+            ))}
+            <div className="proof">
+              {certs.map((c) => (
+                <Out key={c.name} href={c.href}><span>{c.by}</span><strong>{c.name}</strong><span>{c.when}. View credential</span></Out>
+              ))}
+              {wins.map((w) => <div key={w.name}><span>Award</span><strong>{w.name}</strong><span>{w.text}</span></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="wrap">
+          <h2>Skills</h2>
+          <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.map((s) => <span key={s}>{s}</span>)}</dd></div>)}</dl>
+        </section>
+
+        <section id="about" className="wrap about">
+          <Image src="/images/profile.png" alt="Atharv Kharmate" width={600} height={600} sizes="(max-width: 800px) 70vw, 420px" />
+          <div>
+            <h2>About</h2>
+            <p>I’m an AI & Data Engineer at Dataeaze Systems in Pune, with more than a year and a half of experience building document intelligence for compliance and audit teams.</p>
+            <p>I like systems that are clean, reliable and explainable: ones that show where an answer came from. Lately that also means running ML inference in real time on NVIDIA Jetson.</p>
+            <p>I studied Information Technology at Pune Institute of Computer Technology (2021–2025), graduating with a CGPA of 8.09.</p>
+          </div>
+        </section>
+
+        <section id="contact" className="hot">
+          <div className="wrap">
+            <div>
+              <h2>Let’s build something</h2>
+              <p><a href={`mailto:${email}`}>{email}</a></p>
+              <p>Pune, India</p>
+              <p className="links">{socials.map((s) => <Out key={s.label} href={s.href}>{s.label}</Out>)}</p>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+      </main>
     </>
   );
 }
-
