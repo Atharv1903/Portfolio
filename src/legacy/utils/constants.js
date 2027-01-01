@@ -382,13 +382,6 @@ export const projectsData = [
     link: null,
     source: "https://github.com/Atharv1903/Estate-Genius",
   },
-  {
-    type: "Personal Projects",
-    title: "Hotel Adiraj : Hotel Management System ",
-    image: "landing-page",
-    link: null,
-    source: "https://github.com/Atharv1903/Hotel-Adiraj",
-  },
   // {
   //   type: "WEB-APP",
   //   title: "Guess Game",

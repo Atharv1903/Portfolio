@@ -57,14 +57,16 @@ const Pharmacy = () => (
   </Scene>
 );
 
+const ARCH = "M-62 120V-20A20 20 0 0 1-54-50A20 20 0 0 1-35-73A20 20 0 0 1-12-86Q-3-91 0-103Q3-91 12-86A20 20 0 0 1 35-73A20 20 0 0 1 54-50A20 20 0 0 1 62-20V120Z";
 const Hotel = () => (
-  <Scene id="hotel" from="#120e2a" mid="#4a1d4f" to="#140a18">
-    <circle className="halo" cx="430" cy="110" r="190" fill="url(#hotel-halo)" /><circle cx="430" cy="110" r="38" fill="#fff0d6" />
-    {[[60, 80], [150, 40], [240, 96], [560, 60], [600, 170], [100, 170], [510, 210]].map(([x, y], i) => <circle key={x} className="lamp" style={{ "--i": i }} cx={x} cy={y} r="2.6" fill="#fff" />)}
-    <path d="M110 250h110v210H110zM420 250h110v210H420z" fill="#2c1236" /><path d="M214 176h212v284H214z" fill="#3b1741" /><path d="M200 176l120-62 120 62z" fill="url(#hotel-lit)" />
-    {Array.from({ length: 12 }, (_, i) => <path key={i} className="lamp" style={{ "--i": (i * 5) % 7 }} d={`M${238 + (i % 4) * 44} ${238 + Math.floor(i / 4) * 58}v-20a14 14 0 0 1 28 0v20z`} fill="#ffb877" />)}
-    {Array.from({ length: 12 }, (_, i) => <rect key={i} className="lamp" style={{ "--i": (i * 3) % 7 }} x={(i % 4 < 2 ? 128 : 438) + (i % 2) * 44} y={274 + Math.floor(i / 4) * 56} width="26" height="32" fill="#e8784e" />)}
-    <path d="M286 460v-54a34 34 0 0 1 68 0v54z" fill="#fff0d6" /><path d="M0 460h640v100H0z" fill="#12070f" /><path d="M286 460h68l70 100H216z" fill="#ff8a5c" opacity=".35" />
+  <Scene id="hotel" from="#141a33" mid="#3a2230" to="#120c0b">
+    {[[40, 60], [130, 34], [226, 70], [420, 44], [520, 84], [606, 40]].map(([x, y], i) => <circle key={x} className="lamp" style={{ "--i": i }} cx={x} cy={y} r="2.6" fill="#fff" />)}
+    <path d="M0 470V190h60v-24h70v24h80v-52h220v52h80v-24h70v24h60v280z" fill="#2a1a17" /><path d="M0 190h60v-24h70v24h80v-52h220v52h80v-24h70v24h60" fill="none" stroke="#e4c590" strokeOpacity=".55" strokeWidth="3" />
+    <circle className="halo" cx="320" cy="330" r="230" fill="url(#hotel-halo)" />
+    {[[70, 268], [160, 268], [480, 268], [570, 268], [70, 396], [160, 396], [480, 396], [570, 396]].map(([x, y], i) => <g key={`${x}${y}`} transform={`translate(${x} ${y}) scale(.46)`}><path className="lamp" style={{ "--i": (i * 3) % 7 }} d={ARCH} fill="#f0a24e" /><path d="M-62 20 0-50 62 20M-62 70 0 0 62 70M-62 120 0 50 62 120M-31-60-62-20 31 120M31-60 62-20-31 120" fill="none" stroke="#2a1a17" strokeWidth="7" /></g>)}
+    <g transform="translate(320 322) scale(1.24)"><path d={ARCH} fill="#1a0f0c" stroke="#e4c590" strokeWidth="7" /><path d={ARCH} transform="translate(0 12) scale(.82 .9)" fill="url(#hotel-lit)" /></g>
+    <g className="float"><path d="M320 226v44" stroke="#3a1c12" strokeWidth="3" /><path d="M306 276l14-12 14 12v24l-14 14-14-14z" fill="#fff0d6" stroke="#3a1c12" strokeWidth="3" /></g>
+    <path d="M0 470h640v90H0z" fill="#120a09" /><path d="M254 470h132l56 90H198z" fill="#f0a24e" opacity=".3" />
   </Scene>
 );
 
