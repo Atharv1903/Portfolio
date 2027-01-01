@@ -56,7 +56,7 @@ export const more = [
   { art: "market", title: "Nexus Swing", text: "My own screener and backtester for NSE swing trading, with an Android app and a nightly data pipeline.", stack: "Python, FastAPI, TimescaleDB, React Native" },
   { art: "school", title: "EduTrack", text: "School management for students, teachers and administrators: classes, attendance and marks in one place.", stack: "React, Redux, Node.js, Express, MongoDB", live: "https://edutrack-awi.vercel.app/" },
   { art: "care", title: "CareConnect", text: "Patients book appointments, and administrators approve them from their own dashboard.", stack: "React, Node.js, Express, MongoDB", live: "https://careconnect-client.vercel.app/" },
-  { art: "hotel", title: "Suvarna Residency", text: "A demo hotel website with an admin panel, built for Trisarv. Guests book rooms and tables; the owner runs rooms, the restaurant or both.", stack: "Next.js, TypeScript, PostgreSQL" },
+  { art: "hotel", title: "Suvarna Residency", text: "A demo hotel website with an admin panel, built for Trisarv. Guests book rooms and tables; the owner runs rooms, the restaurant or both.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://suvarna-residency.vercel.app" },
 ];
 
 export const studio = {
