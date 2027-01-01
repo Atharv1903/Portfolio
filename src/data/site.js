@@ -54,8 +54,8 @@ export const featured = [
 export const more = [
   { art: "pharmacy", title: "RxDesk", text: "Pharmacy software for billing, GST, stock and expiry tracking. The counter keeps billing when the internet drops.", stack: "React, NestJS, PostgreSQL, Redis" },
   { art: "market", title: "Nexus Swing", text: "My own screener and backtester for NSE swing trading, with an Android app and a nightly data pipeline.", stack: "Python, FastAPI, TimescaleDB, React Native" },
-  { art: "school", title: "EduTrack", text: "School management for students, teachers and administrators: classes, attendance and marks in one place.", stack: "React, Redux, Node.js, Express, MongoDB", live: "https://edutrack-awi.vercel.app/" },
-  { art: "care", title: "CareConnect", text: "Patients book appointments, and administrators approve them from their own dashboard.", stack: "React, Node.js, Express, MongoDB", live: "https://careconnect-client.vercel.app/" },
+  { art: "school", title: "EduTrack", text: "A school demo built for Trisarv: register, timetable, homework, marks and letters home, with a login each for students, parents, teachers and the office.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://edutrack-awi.vercel.app" },
+  { art: "care", title: "CareConnect", text: "A hospital demo built for Trisarv. Patients book a real free time with a doctor, and the front desk runs the day.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://careconnect-client.vercel.app" },
   { art: "hotel", title: "Suvarna Residency", text: "A demo hotel website with an admin panel, built for Trisarv. Guests book rooms and tables; the owner runs rooms, the restaurant or both.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://suvarna-residency.vercel.app" },
 ];
 
