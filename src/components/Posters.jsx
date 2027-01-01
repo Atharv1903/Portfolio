@@ -32,17 +32,6 @@ const Care = () => (
   </Scene>
 );
 
-const Market = () => (
-  <Scene id="market" from="#0c1d3a" mid="#5a2148" to="#170a16">
-    <circle className="halo" cx="320" cy="210" r="250" fill="url(#market-halo)" />
-    {[100, 180, 260, 340].map((y) => <path key={y} d={`M0 ${y}h640`} stroke="#fff" strokeOpacity=".09" strokeWidth="2" />)}
-    {[[60, 330, 50, 1], [112, 300, 64, 0], [164, 262, 70, 1], [216, 276, 46, 0], [268, 214, 84, 1], [320, 168, 92, 1], [372, 186, 58, 0], [424, 132, 78, 1], [476, 148, 48, 0], [528, 92, 82, 1], [580, 62, 70, 1]].map(([x, y, h, up], i) => (
-      <g key={x} className="bar" style={{ "--i": i }} fill={up ? "url(#market-lit)" : "#5cc4da"}><rect x={x - 2} y={y - 26} width="4" height={h + 52} /><rect x={x - 15} y={y} width="30" height={h} rx="3" /></g>
-    ))}
-    <path className="ecg" pathLength="100" d="M20 400C140 360 200 330 270 290S400 210 470 196S580 130 630 96" fill="none" stroke="#fff6e6" strokeWidth="5" strokeLinecap="round" />
-  </Scene>
-);
-
 const Pharmacy = () => (
   <Scene id="pharmacy" from="#0b3b46" mid="#1d7a78" to="#081a20">
     <circle className="halo" cx="320" cy="200" r="240" fill="url(#pharmacy-halo)" />
@@ -70,5 +59,5 @@ const Hotel = () => (
   </Scene>
 );
 
-const posters = { pharmacy: Pharmacy, market: Market, school: School, care: Care, hotel: Hotel };
+const posters = { pharmacy: Pharmacy, school: School, care: Care, hotel: Hotel };
 export default posters;
