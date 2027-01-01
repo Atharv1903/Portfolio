@@ -46,6 +46,23 @@ const Pharmacy = () => (
   </Scene>
 );
 
+// Bar widths of the barcode on the receipt: x, width.
+const CODE = [[0, 5], [9, 2], [14, 7], [25, 3], [32, 3], [39, 8], [51, 2], [57, 5], [66, 3], [73, 7], [84, 2], [90, 4], [98, 8], [110, 3], [117, 5]];
+const Shop = () => (
+  <Scene id="shop" from="#1b1f4a" mid="#3c3a86" to="#0c0d22">
+    <circle className="halo" cx="320" cy="200" r="240" fill="url(#shop-halo)" />
+    {[[36, 250, 74, 110], [122, 290, 58, 70], [458, 272, 66, 88], [536, 236, 72, 124]].map(([x, y, w, h], i) => <g key={x} opacity=".55"><rect x={x} y={y} width={w} height={h} rx="5" fill="#14163a" /><rect x={x + 10} y={y + 18} width={w - 20} height="10" rx="3" fill={i % 2 ? "#ff8a5c" : "#b9b6ff"} /></g>)}
+    <path d="M0 360h640v10H0z" fill="#14163a" opacity=".8" />
+    <g className="float">
+      <path d="M244 72l11-10 11 10 11-10 11 10 11-10 11 10 11-10 11 10 11-10 11 10 11-10 11 10 9-10 9 10v238H244z" fill="#fff6e6" />
+      <path d="M268 104h62M268 132h40M268 156h52M268 180h34" stroke="#3c3a86" strokeWidth="8" strokeLinecap="round" opacity=".55" /><path d="M352 132h20M352 156h20M352 180h20" stroke="#3c3a86" strokeWidth="8" strokeLinecap="round" opacity=".55" />
+      <rect x="262" y="202" width="116" height="34" rx="8" fill="url(#shop-lit)" /><path d="M311 210h18M311 217h18M315 210c11 0 11 12 0 12h-4l13 9" fill="none" stroke="#3a0d12" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {CODE.map(([x, w]) => <rect key={x} x={259 + x} y="250" width={w} height="34" fill="#14163a" />)}
+    </g>
+    <path d="M214 306h212a18 18 0 0 1 18 18v46H196v-46a18 18 0 0 1 18-18z" fill="#0c0d22" /><path d="M226 306h188v9H226z" fill="#000" opacity=".6" /><circle className="lamp" cx="420" cy="340" r="6" fill="#ff8a5c" />
+  </Scene>
+);
+
 const ARCH = "M-62 120V-20A20 20 0 0 1-54-50A20 20 0 0 1-35-73A20 20 0 0 1-12-86Q-3-91 0-103Q3-91 12-86A20 20 0 0 1 35-73A20 20 0 0 1 54-50A20 20 0 0 1 62-20V120Z";
 const Hotel = () => (
   <Scene id="hotel" from="#141a33" mid="#3a2230" to="#120c0b">
@@ -59,5 +76,5 @@ const Hotel = () => (
   </Scene>
 );
 
-const posters = { pharmacy: Pharmacy, school: School, care: Care, hotel: Hotel };
+const posters = { pharmacy: Pharmacy, shop: Shop, school: School, care: Care, hotel: Hotel };
 export default posters;

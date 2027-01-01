@@ -103,7 +103,7 @@ figure .tilt > .matrix { display: grid; grid-template-columns: 2fr 3fr; gap: 6%;
 .poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: filter .6s; }
 .panel:not(.on) .poster { filter: saturate(.75) brightness(.72); }
 .caption { position: absolute; inset: auto 0 0; padding: 5rem 1rem 1.2rem; background: linear-gradient(transparent, rgb(10 7 12 / .86) 45%, rgb(10 7 12 / .94)); }
-.panel.on .caption { padding-inline: 1.6rem; } .caption h3 { font-size: clamp(1rem, 1.25vw, 1.3rem); transition: font-size .5s; } .panel.on h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+.panel.on .caption { padding-inline: 1.6rem; } .caption h3 { font-size: clamp(.75rem, 1.25vw, 1.3rem); transition: font-size .5s; } .panel.on h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
 .caption button, .kind button { all: unset; cursor: pointer; } .caption button::after, .kind button::after { content: ""; position: absolute; inset: 0; }
 .panel:has(button:focus-visible), .kind:has(button:focus-visible) { outline: 3px solid var(--peak); outline-offset: 3px; }
 .more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .6s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility 0s .3s; }
@@ -288,6 +288,8 @@ figure .tilt > * { background: var(--ground); }
   .open #menu a { opacity: 1; transform: none; font-stretch: 115%; transition-delay: calc(.15s + var(--i) * .05s); }
   h1 { font-size: 16.5vw; }
 }
+/* Five folded panels: the longest name needs the room. */
+@media (max-width: 1439px) { .panel:not(.on) .caption { padding-inline: .5rem; } }
 @media (max-width: 960px) {
   .gallery { display: grid; height: auto; gap: 1.1rem; }
   .panel { height: clamp(430px, 62vw, 520px); }
