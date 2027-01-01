@@ -52,11 +52,11 @@ export const featured = [
 
 // Add `live` only when the project is public. Panels without it show no link.
 export const more = [
-  { art: "pharmacy", title: "RxDesk", text: "Pharmacy software for billing, GST, stock and expiry tracking. The counter keeps billing when the internet drops.", stack: "React, NestJS, PostgreSQL, Redis", live: "https://rxdesk-demo.vercel.app" },
-  { art: "shop", title: "GST Billing", text: "Billing software for local shops, built for Trisarv. Scan, take cash or UPI, print the bill, and give the CA a GST file. It bills without internet.", stack: "Electron, React, TypeScript, SQLite", live: "https://gst-billing-demo-tau.vercel.app" },
-  { art: "school", title: "EduTrack", text: "A school demo built for Trisarv: register, timetable, homework, marks and letters home, with a login each for students, parents, teachers and the office.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://edutrack-awi.vercel.app" },
-  { art: "care", title: "CareConnect", text: "A hospital demo built for Trisarv. Patients book a real free time with a doctor, and the front desk runs the day.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://careconnect-client.vercel.app" },
-  { art: "hotel", title: "Suvarna Residency", text: "A demo hotel website with an admin panel, built for Trisarv. Guests book rooms and tables; the owner runs rooms, the restaurant or both.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://suvarna-residency.vercel.app" },
+  { art: "pharmacy", title: "RxDesk", text: "Pharmacy software for billing, GST, stock and expiry tracking. The counter keeps billing when the internet drops.", stack: "React, NestJS, PostgreSQL, Redis", live: "https://rxdesk-demo.vercel.app", video: "https://trisarv-website.vercel.app/videos/rxdesk.mp4" },
+  { art: "shop", title: "GST Billing", text: "Billing software for local shops, built for Trisarv. Scan, take cash or UPI, print the bill, and give the CA a GST file. It bills without internet.", stack: "Electron, React, TypeScript, SQLite", live: "https://gst-billing-demo-tau.vercel.app", video: "https://trisarv-website.vercel.app/videos/gst-billing.mp4" },
+  { art: "school", title: "EduTrack", text: "A school demo built for Trisarv: register, timetable, homework, marks and letters home, with a login each for students, parents, teachers and the office.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://edutrack-awi.vercel.app", video: "https://trisarv-website.vercel.app/videos/edutrack.mp4" },
+  { art: "care", title: "CareConnect", text: "A hospital demo built for Trisarv. Patients book a real free time with a doctor, and the front desk runs the day.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://careconnect-client.vercel.app", video: "https://trisarv-website.vercel.app/videos/careconnect.mp4" },
+  { art: "hotel", title: "Suvarna Residency", text: "A demo hotel website with an admin panel, built for Trisarv. Guests book rooms and tables; the owner runs rooms, the restaurant or both.", stack: "Next.js, TypeScript, PostgreSQL", live: "https://suvarna-residency.vercel.app", video: "https://trisarv-website.vercel.app/videos/hotel-booking.mp4" },
 ];
 
 export const studio = {

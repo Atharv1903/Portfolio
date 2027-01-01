@@ -111,6 +111,10 @@ figure .tilt > .matrix { display: grid; grid-template-columns: 2fr 3fr; gap: 6%;
 .panel.on .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .6s .1s cubic-bezier(.2, .8, .2, 1), opacity .5s .25s, visibility 0s; }
 .more p { width: min(27rem, 76vw); max-width: 100%; padding-top: .5rem; } .panel .built { color: #ffc2a8; font-size: .9375rem; }
 .more .links { position: relative; z-index: 1; padding-top: .3rem; font-weight: 600; } .more .links a:hover { color: var(--hot); }
+.more .links .watch { padding: .6rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; } .more .links .watch:hover { color: var(--hot); }
+.cinema { width: min(72rem, 94vw); max-width: none; max-height: none; margin: auto; padding: 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--ground); color: var(--ink); overflow: hidden; } .cinema::backdrop { background: rgb(2 8 11 / .86); }
+.cinema video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; background: #000; }
+.cinema p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: auto; max-width: none; padding: .7rem 1rem; } .cinema p button { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--soft); border-radius: 4px; background: none; color: var(--ink); font: inherit; cursor: pointer; } .cinema p button:hover { border-color: var(--hot); color: var(--hot); }
 .halo { transform-box: fill-box; transform-origin: center; } .float, .beat { transform-box: fill-box; transform-origin: center; }
 .on .halo { animation: breathe 4s ease-in-out infinite; } .on .float { animation: bob 3.6s ease-in-out infinite; } .on .beat { animation: beat 1.6s ease-in-out infinite; }
 .on .bar { transform-box: fill-box; transform-origin: bottom; animation: raise 1s calc(var(--i) * .06s) cubic-bezier(.2, .8, .2, 1) backwards; }
